@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlos Tapia López · Contador</title>
+<meta name="claude:search" content="Página personal tipo CV y portafolio de un contador público en México, en español con versión en inglés. Muestra perfil, experiencia, tres casos de uso de IA en contabilidad (cierre mensual, conciliaciones, reportes de presupuesto), habilidades y educación. Estilo sobrio de horario suizo: blanco, negro y rojo, con un diagrama del flujo de agentes y control humano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#111,#f2f2f2);--soft:light-dark(#f1f1f1,#1a1a1a);--red:#e4002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+html[lang=es] .en,html[lang=en] .es{display:none}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{border-top:10px solid var(--line);padding:14px 0 0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bar nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.bar nav a{text-decoration:none}.bar nav a:hover{color:var(--red)}
+.lang{display:flex;border:2px solid var(--line)}
+.lang button{font:600 15px Archivo,sans-serif;background:none;color:var(--ink);border:0;min-height:44px;min-width:52px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;padding:48px 0 56px;align-items:center}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(38px,6vw,64px);line-height:1.02;margin:0 0 18px;letter-spacing:-.01em}
+.role{font-size:clamp(19px,2.2vw,23px);font-weight:600;margin:0 0 14px}
+.role b{color:var(--red);font-weight:700}
+.lead{max-width:60ch;margin:0 0 22px;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:var(--grey)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--line);text-decoration:none;font-weight:600}
+.cta a.p{background:var(--red);border-color:var(--red);color:#fff}
+.flow{width:100%;height:auto;display:block}
+.flow text{font-family:Archivo,sans-serif;fill:var(--ink)}
+.flow .t{font-size:13px}.flow .h{font-size:14px;font-weight:700}
+.flow .box{fill:var(--bg);stroke:var(--line);stroke-width:2}
+.flow .aud{fill:var(--red)}.flow .audt{fill:#fff}
+.flow .me{fill:var(--ink)}.flow .met{fill:var(--bg)}
+.flow line,.flow path{stroke:var(--line);stroke-width:2;fill:none}
+.cap{font-size:14px;color:var(--grey);margin-top:8px}
+section{border-top:4px solid var(--line);padding:40px 0 48px}
+.sec{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0}
+h3{font-size:20px;line-height:1.25;margin:0 0 4px}
+.num{font-stretch:112%;font-weight:800;font-size:clamp(44px,6vw,72px);line-height:.9;color:var(--red)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:8px}
+.facts p{margin:6px 0 0;font-size:15px}
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.fit div{border-top:1px solid var(--grey);padding:12px 0}
+.fit b{display:block}
+.fit span.s{font-size:15px;color:var(--grey)}
+.case{border-top:1px solid var(--grey);padding:22px 0;display:grid;grid-template-columns:minmax(0,64px) minmax(0,1fr);gap:18px}
+.case:first-child{border-top:0;padding-top:0}
+.case .n{font-stretch:112%;font-weight:800;font-size:44px;line-height:1;color:var(--red)}
+.case dl{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px 18px;margin:14px 0 0}
+.case dt{font-weight:700}.case dd{margin:0}
+.job{border-top:1px solid var(--grey);padding:18px 0}
+.job:first-child{border-top:0;padding-top:0}
+.job .w{color:var(--grey);font-size:15px;margin:0 0 8px}
+.job ul,.plain{margin:0;padding-left:20px}
+.job li,.plain li{margin:3px 0}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+.skills p{margin:4px 0 0}
+.honest{background:var(--soft);padding:14px 16px;font-size:15px;margin-top:20px}
+.band{background:var(--ink);color:var(--bg);border-top:0;padding:44px 0}
+.band .facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.band .num{color:var(--bg)}.band .num em{font-style:normal;color:var(--red)}
+.band p{color:var(--bg);opacity:.85}
+.viz{margin:18px 0 4px;padding:16px;background:var(--soft)}
+.viz .lbl{font-size:14px;color:var(--grey);margin:0 0 10px}
+.hb{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.hb .tr{height:30px;position:relative}
+.hb .fl{height:100%;display:flex;align-items:center;padding:0 10px;font-weight:700;white-space:nowrap}
+.hb .old{background:var(--grey);color:var(--bg)}.hb .new{background:var(--red);color:#fff}
+.mini{width:100%;height:auto;display:block}
+.mini text{font-family:Archivo,sans-serif;fill:var(--ink);font-size:13px}
+.mini .h{font-weight:700;font-size:14px}
+.mini .bx{fill:var(--bg);stroke:var(--line);stroke-width:2}
+.mini .r{fill:var(--red)}.mini .g{fill:var(--grey)}.mini .k{fill:var(--ink)}
+.mini line,.mini path{stroke:var(--line);stroke-width:2;fill:none}
+.tl{margin-top:8px}
+.tl .yrs,.tl .row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center}
+.tl .yrs div:last-child{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-size:13px;color:var(--grey);border-bottom:2px solid var(--line);padding-bottom:4px}
+.tl .row{padding:7px 0;border-bottom:1px solid var(--soft)}
+.tl .row b{font-size:15px;line-height:1.25}
+.tl .row small{display:block;color:var(--grey);font-size:13px;font-weight:400}
+.tl .tk{position:relative;height:22px}
+.tl .tk i{position:absolute;top:0;bottom:0;background:var(--ink)}
+.tl .tk i.r{background:var(--red)}.tl .tk i.g{background:var(--grey)}
+@media(max-width:860px){.band .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.tl .yrs,.tl .row{grid-template-columns:minmax(0,1fr)}.tl .yrs div:first-child{display:none}}
+footer{border-top:10px solid var(--line);padding:28px 0 40px;font-size:15px}
+footer .bar{align-items:flex-start}
+@media(max-width:860px){.hero,.sec{grid-template-columns:minmax(0,1fr);gap:24px}.hero{padding-top:32px}.facts,.fit,.skills{grid-template-columns:minmax(0,1fr)}.case dl{grid-template-columns:minmax(0,1fr)}.case dt{margin-top:6px}}
+@media(max-width:520px){.case{grid-template-columns:minmax(0,1fr)}.bar nav{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <strong>Carlos Tapia López</strong>
+  <nav>
+    <a href="#casos"><span class="es">Casos con IA</span><span class="en">AI case studies</span></a>
+    <a href="#experiencia"><span class="es">Experiencia</span><span class="en">Experience</span></a>
+    <a href="#habilidades"><span class="es">Habilidades</span><span class="en">Skills</span></a>
+    <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button id="b-es" type="button" aria-pressed="true">ES</button>
+    <button id="b-en" type="button" aria-pressed="false">EN</button>
+  </div>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1><span class="es">Contabilidad cerrada a tiempo, con IA y control humano.</span><span class="en">Month-end close on time, with AI and human control.</span></h1>
+    <p class="role"><span class="es">Contador Público · Administración, finanzas y <b>flujos contables asistidos por IA</b></span><span class="en">Public Accountant · Finance, administration and <b>AI-assisted accounting workflows</b></span></p>
+    <p class="lead"><span class="es">Casi 4 años al frente de la administración y las finanzas de una organización con dos entidades (una A.C. donataria autorizada y una S.A.P.I.). Llevo cierres mensuales, conciliaciones, presupuesto y cumplimiento fiscal, y construyo flujos con LLM y agentes que hacen la parte repetitiva para que yo me concentre en las excepciones.</span><span class="en">Almost 4 years leading finance and administration for an organization with two entities (a tax-exempt nonprofit and a for-profit company). I run month-end closes, reconciliations, budgeting and tax compliance, and I build LLM and agent workflows that handle the repetitive work so I can focus on the exceptions.</span></p>
+    <div class="meta">
+      <span class="es">Toluca y Ciudad de México · híbrido o remoto</span><span class="en">Toluca and Mexico City · hybrid or remote</span>
+      <span class="es">Inglés B2 profesional</span><span class="en">English B2, professional</span>
+    </div>
+    <div class="cta">
+      <a class="p" href="https://www.linkedin.com/in/carlos-tapia-lopez-448862258" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/carlostapia9711" target="_blank" rel="noopener">GitHub</a>
+      <a href="#casos"><span class="es">Ver casos</span><span class="en">See case studies</span></a>
+    </div>
+  </div>
+  <figure style="margin:0">
+    <svg class="flow" viewBox="0 0 520 400" role="img" aria-labelledby="fl">
+      <title id="fl">Flujo: fuentes, agentes, agente auditor, validación humana y cierre</title>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" style="stroke:none;fill:currentColor"/></marker></defs>
+      <g style="color:var(--ink)">
+      <rect class="box" x="10" y="20" width="140" height="56"/><text class="h" x="80" y="44" text-anchor="middle"><tspan class="es">Estados de cuenta</tspan><tspan class="en">Bank statements</tspan></text><text class="t" x="80" y="62" text-anchor="middle">PDF · CSV</text>
+      <rect class="box" x="10" y="100" width="140" height="56"/><text class="h" x="80" y="124" text-anchor="middle"><tspan class="es">Facturas (CFDI)</tspan><tspan class="en">Invoices (CFDI)</tspan></text><text class="t" x="80" y="142" text-anchor="middle"><tspan class="es">emitidas · recibidas</tspan><tspan class="en">issued · received</tspan></text>
+      <rect class="box" x="10" y="180" width="140" height="56"/><text class="h" x="80" y="204" text-anchor="middle"><tspan class="es">Gastos y tarjetas</tspan><tspan class="en">Expenses &amp; cards</tspan></text><text class="t" x="80" y="222" text-anchor="middle"><tspan class="es">comprobantes</tspan><tspan class="en">receipts</tspan></text>
+      <line x1="150" y1="48" x2="200" y2="118" marker-end="url(#ar)"/><line x1="150" y1="128" x2="200" y2="128" marker-end="url(#ar)"/><line x1="150" y1="208" x2="200" y2="140" marker-end="url(#ar)"/>
+      <rect class="box" x="204" y="70" width="150" height="116"/>
+      <text class="h" x="279" y="98" text-anchor="middle"><tspan class="es">Agentes</tspan><tspan class="en">Agents</tspan></text>
+      <text class="t" x="279" y="122" text-anchor="middle"><tspan class="es">concilian</tspan><tspan class="en">reconcile</tspan></text>
+      <text class="t" x="279" y="142" text-anchor="middle"><tspan class="es">preparan el cierre</tspan><tspan class="en">prepare the close</tspan></text>
+      <text class="t" x="279" y="162" text-anchor="middle"><tspan class="es">redactan correos</tspan><tspan class="en">draft emails</tspan></text>
+      <line x1="354" y1="128" x2="398" y2="128" marker-end="url(#ar)"/>
+      <rect class="aud" x="402" y="80" width="110" height="96"/>
+      <text class="h audt" x="457" y="114" text-anchor="middle"><tspan class="es">Agente</tspan><tspan class="en">Auditor</tspan></text>
+      <text class="h audt" x="457" y="134" text-anchor="middle"><tspan class="es">auditor</tspan><tspan class="en">agent</tspan></text>
+      <text class="t audt" x="457" y="156" text-anchor="middle"><tspan class="es">revisa lógica</tspan><tspan class="en">checks logic</tspan></text>
+      <path d="M457 176 L457 250" marker-end="url(#ar)"/>
+      <path d="M402 150 C 380 210, 320 210, 300 190" marker-end="url(#ar)"/>
+      <text class="t" x="330" y="224" text-anchor="middle"><tspan class="es">regresa lo que no cuadra</tspan><tspan class="en">sends back what fails</tspan></text>
+      <rect class="me" x="330" y="254" width="182" height="62"/>
+      <text class="h met" x="421" y="280" text-anchor="middle"><tspan class="es">Yo valido excepciones</tspan><tspan class="en">I validate exceptions</tspan></text>
+      <text class="t met" x="421" y="300" text-anchor="middle"><tspan class="es">la firma es mía</tspan><tspan class="en">I sign off</tspan></text>
+      <path d="M330 285 L250 285 L250 330" marker-end="url(#ar)"/>
+      <rect class="box" x="150" y="334" width="200" height="56"/>
+      <text class="h" x="250" y="358" text-anchor="middle"><tspan class="es">Cierre listo para auditoría</tspan><tspan class="en">Audit-ready close</tspan></text>
+      <text class="t" x="250" y="376" text-anchor="middle"><tspan class="es">estados financieros · reportes</tspan><tspan class="en">financial statements · reports</tspan></text>
+      </g>
+    </svg>
+    <figcaption class="cap"><span class="es">Cómo trabajo: la IA propone, un agente auditor revisa y yo apruebo.</span><span class="en">How I work: AI proposes, an auditor agent reviews, I approve.</span></figcaption>
+  </figure>
+</div>
+
+<section class="band"><div class="wrap">
+  <div class="facts">
+    <div><div class="num">2–3</div><p><span class="es">días hábiles para el cierre mensual de dos entidades</span><span class="en">business days for the monthly close of two entities</span></p></div>
+    <div><div class="num">15h <em>→</em> 2h</div><p><span class="es">al mes por cliente con mi red de agentes (antes 10 a 15 h)</span><span class="en">a month per client with my agent network (was 10 to 15 h)</span></p></div>
+    <div><div class="num">4</div><p><span class="es">PyMEs con el cierre automatizado y validado por mí</span><span class="en">small businesses with an automated close I validate</span></p></div>
+    <div><div class="num">9.28</div><p><span class="es">de 10 en mi evaluación de desempeño 2025</span><span class="en">out of 10 in my 2025 performance review</span></p></div>
+  </div>
+</div></section>
+
+<section id="casos"><div class="wrap sec">
+  <div><h2><span class="es">Casos con IA en contabilidad</span><span class="en">AI in accounting: case studies</span></h2>
+  <p class="cap"><span class="es">Sin datos de clientes ni cifras confidenciales.</span><span class="en">No client data or confidential figures.</span></p></div>
+  <div>
+    <article class="case"><div class="n">1</div><div>
+      <h3><span class="es">Presupuesto y estados financieros al momento para la dirección</span><span class="en">Near real-time budget and financial statements for management</span></h3>
+      <dl>
+        <dt><span class="es">Problema</span><span class="en">Problem</span></dt>
+        <dd><span class="es">La dirección tenía que esperar al cierre para saber cómo iba el gasto de cada área.</span><span class="en">Management had to wait for the month-end close to see how each area was spending.</span></dd>
+        <dt><span class="es">Qué construí</span><span class="en">What I built</span></dt>
+        <dd><span class="es">Con asistencia de IA, reportes de presupuesto y proyección publicados como páginas HTML internas para directivos. Un flujo asistido por LLM cruza gastos, facturas y estados de cuenta, concilia lo que cuadra y arma los tres estados financieros y el real contra presupuesto por área.</span><span class="en">With AI assistance, budget and forecast reports published as internal HTML pages for executives. An LLM-assisted workflow cross-checks expenses, invoices and bank statements, reconciles what matches, and builds the three financial statements plus actual vs. budget by area.</span></dd>
+        <dt><span class="es">Control</span><span class="en">Control</span></dt>
+        <dd><span class="es">Reglas claras en los prompts: qué fuente manda, qué tolerancia se acepta y qué partidas se marcan en lugar de resolverse solas. Cuadro totales contra el banco y reviso cada excepción a mano.</span><span class="en">Clear rules in the prompts: which source wins, what tolerance is accepted, and which items get flagged instead of auto-resolved. I tie totals to the bank and review every exception by hand.</span></dd>
+        <dt><span class="es">Resultado</span><span class="en">Result</span></dt>
+        <dd><span class="es">La dirección dejó de esperar al cierre para ver el gasto por área y cada variación llega con su causa explicada. El cierre mensual queda en 2 a 3 días hábiles; lo que más tiempo toma son las aprobaciones y el control de responsabilidades, con una política interna que adapté para descentralizar la responsabilidad en el área financiera.</span><span class="en">Management no longer waited for the close to see spending by area, and every variance comes with its cause explained. The monthly close takes 2 to 3 business days; most of that time goes to approvals and accountability controls, under an internal policy I adapted to decentralize financial responsibility.</span></dd>
+      </dl>
+      <div class="viz">
+        <p class="lbl"><span class="es">Esquema del reporte (ilustrativo, sin datos reales)</span><span class="en">Report layout (illustrative, no real data)</span></p>
+        <svg class="mini" viewBox="0 0 560 190" role="img" aria-label="Esquema: gastos, facturas y bancos se concilian y alimentan estados financieros y real contra presupuesto por área">
+          <rect class="bx" x="4" y="10" width="120" height="40"/><text x="64" y="35" text-anchor="middle"><tspan class="es">Gastos</tspan><tspan class="en">Expenses</tspan></text>
+          <rect class="bx" x="4" y="70" width="120" height="40"/><text x="64" y="95" text-anchor="middle"><tspan class="es">Facturas</tspan><tspan class="en">Invoices</tspan></text>
+          <rect class="bx" x="4" y="130" width="120" height="40"/><text x="64" y="155" text-anchor="middle"><tspan class="es">Bancos</tspan><tspan class="en">Banks</tspan></text>
+          <line x1="124" y1="30" x2="176" y2="86"/><line x1="124" y1="90" x2="176" y2="90"/><line x1="124" y1="150" x2="176" y2="94"/>
+          <rect class="k" x="176" y="62" width="110" height="56"/><text class="h" x="231" y="86" text-anchor="middle" style="fill:var(--bg)"><tspan class="es">Conciliación</tspan><tspan class="en">Reconcile</tspan></text><text x="231" y="105" text-anchor="middle" style="fill:var(--bg)">LLM + <tspan class="es">reglas</tspan><tspan class="en">rules</tspan></text>
+          <line x1="286" y1="90" x2="320" y2="90"/>
+          <rect class="bx" x="320" y="6" width="236" height="62"/>
+          <text class="h" x="332" y="28"><tspan class="es">3 estados financieros</tspan><tspan class="en">3 financial statements</tspan></text>
+          <rect class="g" x="332" y="40" width="64" height="16"/><rect class="g" x="404" y="40" width="64" height="16"/><rect class="g" x="476" y="40" width="64" height="16"/>
+          <rect class="bx" x="320" y="80" width="236" height="104"/>
+          <text class="h" x="332" y="102"><tspan class="es">Real vs. presupuesto por área</tspan><tspan class="en">Actual vs. budget by area</tspan></text>
+          <rect class="g" x="332" y="114" width="150" height="10"/><rect class="r" x="332" y="126" width="170" height="10"/>
+          <rect class="g" x="332" y="144" width="190" height="10"/><rect class="k" x="332" y="156" width="160" height="10"/>
+          <text x="510" y="134" class="h" style="fill:var(--red)">!</text>
+        </svg>
+      </div>
+    </div></article>
+    <article class="case"><div class="n">2</div><div>
+      <h3><span class="es">Red de agentes para el cierre mensual de mis clientes</span><span class="en">Agent network for my clients' month-end close</span></h3>
+      <dl>
+        <dt><span class="es">Problema</span><span class="en">Problem</span></dt>
+        <dd><span class="es">Como contador independiente, el cierre de varias empresas se repite cada mes: conciliar, preparar información y escribirle a cada cliente.</span><span class="en">As an independent accountant, closing several companies repeats every month: reconcile, prepare information and write to each client.</span></dd>
+        <dt><span class="es">Qué construí</span><span class="en">What I built</span></dt>
+        <dd><span class="es">Una red de agentes con Claude Code, coordinada desde Obsidian, que concilia estados de cuenta contra facturas emitidas y recibidas, prepara la información del cierre y redacta los correos a cada cliente. Cada agente tiene su propio prompt con reglas y límites.</span><span class="en">A network of Claude Code agents, coordinated from Obsidian, that reconciles bank statements against issued and received invoices, prepares the close and drafts each client email. Every agent has its own prompt with rules and limits.</span></dd>
+        <dt><span class="es">Control</span><span class="en">Control</span></dt>
+        <dd><span class="es">Siempre hay un agente auditor que revisa las respuestas y la lógica de los demás antes de que algo llegue a mí. Yo valido las excepciones antes de presentar cualquier declaración.</span><span class="en">There is always an auditor agent that reviews the other agents' answers and logic before anything reaches me. I validate the exceptions before any tax return is filed.</span></dd>
+        <dt><span class="es">Resultado</span><span class="en">Result</span></dt>
+        <dd><span class="es">Hoy lleva 4 PyMEs. Por cliente, el proceso pasó de 10 a 15 horas al mes a 2 horas, y mi tiempo se va a revisar excepciones y asesorar.</span><span class="en">It now runs for 4 small businesses. Per client, the process went from 10 to 15 hours a month to 2 hours, and my time goes to reviewing exceptions and advising.</span></dd>
+      </dl>
+      <div class="viz">
+        <p class="lbl"><span class="es">Horas al mes por cliente</span><span class="en">Hours a month per client</span></p>
+        <div class="hb"><span><span class="es">Antes</span><span class="en">Before</span></span><div class="tr"><div class="fl old" style="width:100%">10–15 h</div></div></div>
+        <div class="hb"><span><span class="es">Con agentes</span><span class="en">With agents</span></span><div class="tr"><div class="fl new" style="width:13.3%">2 h</div></div></div>
+      </div>
+    </div></article>
+    <article class="case"><div class="n">3</div><div>
+      <h3><span class="es">Tarjetas Clara como caja chica, conciliadas en cada cierre</span><span class="en">Clara cards as petty cash, reconciled every close</span></h3>
+      <dl>
+        <dt><span class="es">Problema</span><span class="en">Problem</span></dt>
+        <dd><span class="es">Los viáticos y gastos del equipo se pagaban con tarjetas corporativas y cada movimiento necesitaba su comprobante antes de cerrar.</span><span class="en">Team travel and expenses were paid with corporate cards, and every transaction needed its receipt before closing.</span></dd>
+        <dt><span class="es">Qué hice</span><span class="en">What I did</span></dt>
+        <dd><span class="es">Usamos Clara como caja chica. En cada cierre cruzaba cada movimiento contra su comprobante y daba seguimiento a los que faltaban.</span><span class="en">We used Clara as petty cash. At every close I matched each transaction to its receipt and followed up on the missing ones.</span></dd>
+        <dt><span class="es">Resultado</span><span class="en">Result</span></dt>
+        <dd><span class="es">Conozco el producto desde el lado del contador que lo concilia, que es justo el usuario para el que se construye.</span><span class="en">I know the product from the side of the accountant who reconciles it, which is exactly the user it is built for.</span></dd>
+      </dl>
+      <div class="viz">
+        <svg class="mini" viewBox="0 0 560 120" role="img" aria-label="Cada movimiento de tarjeta se cruza contra su comprobante">
+          <rect class="k" x="10" y="16" width="150" height="92" rx="8"/><rect class="r" x="24" y="34" width="30" height="22" rx="3"/>
+          <text x="24" y="92" style="fill:var(--bg)"><tspan class="es">Movimiento</tspan><tspan class="en">Transaction</tspan></text>
+          <path d="M175 62 L245 62"/><path d="M245 62 L235 55 M245 62 L235 69"/>
+          <circle class="r" cx="280" cy="62" r="24"/><path d="M268 62 L277 71 L293 53" style="stroke:#fff;stroke-width:4"/>
+          <path d="M315 62 L385 62"/><path d="M315 62 L325 55 M315 62 L325 69"/>
+          <path class="bx" d="M400 12 L520 12 L520 112 L508 104 L496 112 L484 104 L472 112 L460 104 L448 112 L436 104 L424 112 L412 104 L400 112 Z"/>
+          <rect class="g" x="414" y="30" width="80" height="8"/><rect class="g" x="414" y="46" width="60" height="8"/><rect class="g" x="414" y="62" width="90" height="8"/>
+          <text x="414" y="90"><tspan class="es">Comprobante</tspan><tspan class="en">Receipt</tspan></text>
+        </svg>
+      </div>
+    </div></article>
+    <article class="case"><div class="n">+</div><div>
+      <h3><span class="es">Proyecto de datos: dashboard de anuncios de autos</span><span class="en">Data project: car listings dashboard</span></h3>
+      <p style="margin:6px 0 0"><span class="es">Análisis exploratorio en Python y una app en Streamlit con Plotly, del bootcamp de análisis de datos de TripleTen.</span><span class="en">Exploratory analysis in Python and a Streamlit app with Plotly, from the TripleTen data analytics bootcamp.</span> <a href="https://github.com/carlostapia9711/Proyecto-sprint-7" target="_blank" rel="noopener"><span class="es">Ver en GitHub</span><span class="en">View on GitHub</span></a></p>
+    </div></article>
+  </div>
+</div></section>
+
+<section><div class="wrap sec">
+  <div><h2><span class="es">Lo que traigo al puesto</span><span class="en">What I bring</span></h2></div>
+  <div class="fit">
+    <div><b><span class="es">Cierre mensual y pólizas</span><span class="en">Month-end close and journal entries</span></b><span class="s"><span class="es">Casi 4 años, dos entidades, información lista para pólizas y consejo.</span><span class="en">Almost 4 years, two entities, data ready for journal entries and the board.</span></span></div>
+    <div><b><span class="es">Conciliaciones</span><span class="en">Reconciliations</span></b><span class="s"><span class="es">Bancarias, tarjetas corporativas, CxP y CxC contra facturas.</span><span class="en">Bank, corporate cards, AP and AR against invoices.</span></span></div>
+    <div><b><span class="es">Reportes y variaciones a directivos</span><span class="en">Reporting and variances to executives</span></b><span class="s"><span class="es">Real contra presupuesto por área, consejo y donantes.</span><span class="en">Actual vs. budget by area, board and donor reports.</span></span></div>
+    <div><b><span class="es">Flujos con LLM y agentes</span><span class="en">LLM and agent workflows</span></b><span class="s"><span class="es">Documentación, conciliación y validación de datos con control humano.</span><span class="en">Documentation, reconciliation and data validation with human control.</span></span></div>
+    <div><b><span class="es">Rediseño de procesos</span><span class="en">Process redesign</span></b><span class="s"><span class="es">Del control al cierre a un control al momento.</span><span class="en">From close-only control to near real-time control.</span></span></div>
+    <div><b><span class="es">Auditoría y control interno</span><span class="en">Audit and internal control</span></b><span class="s"><span class="es">Coordiné la auditoría externa 2026 de ambas entidades.</span><span class="en">Coordinated the 2026 external audit for both entities.</span></span></div>
+  </div>
+</div></section>
+
+<section id="experiencia"><div class="wrap sec">
+  <div><h2><span class="es">Experiencia</span><span class="en">Experience</span></h2></div>
+  <div>
+    <div class="tl" aria-label="Línea de tiempo 2020 a 2026">
+      <div class="yrs"><div></div><div><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
+      <div class="row"><b>Intrare<small><span class="es">Líder de Administración y Finanzas</span><span class="en">Finance and Admin Lead</span></small></b><div class="tk"><i class="r" style="left:42.9%;width:54.8%"></i></div></div>
+      <div class="row"><b><span class="es">Contador independiente</span><span class="en">Independent accountant</span><small><span class="es">PyMEs · Toluca</span><span class="en">SMBs · Toluca</span></small></b><div class="tk"><i class="k" style="left:0.0%;width:100.0%"></i></div></div>
+      <div class="row"><b>SIPCI Autotransporte<small><span class="es">Administrador</span><span class="en">Administrator</span></small></b><div class="tk"><i class="k" style="left:31.0%;width:13.1%"></i></div></div>
+      <div class="row"><b>Lesaffre México<small><span class="es">Becario de Tesorería</span><span class="en">Treasury Intern</span></small></b><div class="tk"><i class="k" style="left:22.6%;width:9.5%"></i></div></div>
+      <div class="row"><b>Tec de Monterrey<small><span class="es">Contaduría Pública y Finanzas · 2018–2022</span><span class="en">Public Accounting and Finance · 2018–2022</span></small></b><div class="tk"><i class="g" style="left:0.0%;width:35.7%"></i></div></div>
+      <div class="row"><b>TripleTen<small><span class="es">Bootcamp de análisis de datos</span><span class="en">Data analytics bootcamp</span></small></b><div class="tk"><i class="g" style="left:83.3%;width:8.3%"></i></div></div>
+    </div>
+    <div style="height:28px"></div>
+    <div class="job">
+      <h3><span class="es">Líder de Administración y Finanzas</span><span class="en">Finance and Admin Lead</span> · Intrare</h3>
+      <p class="w"><span class="es">A.C. donataria autorizada y S.A.P.I. de C.V. · Ciudad de México, híbrido · ene 2023 – oct 2026 · Especialista Administrativo, Jr Lead y Sr Lead</span><span class="en">Tax-exempt nonprofit and for-profit company · Mexico City, hybrid · Jan 2023 – Oct 2026 · Admin Specialist, Jr Lead and Sr Lead</span></p>
+      <ul class="es">
+        <li>Tesorería de dos entidades: programación de pagos, flujo de efectivo y conciliaciones bancarias.</li>
+        <li>Presupuesto anual y seguimiento del ejercido contra lo planeado.</li>
+        <li>Información financiera para cierres mensuales y sesiones de consejo; reportes para donantes.</li>
+        <li>Nómina con despacho externo e IMSS (SUA); Recursos Humanos desde 2024.</li>
+        <li>Cumplimiento fiscal de la donataria ante el SAT y coordinación de la auditoría externa 2026.</li>
+        <li>Contratos, facturación y alta de proveedores nacionales e internacionales para más de 10 proyectos.</li>
+      </ul>
+      <ul class="en">
+        <li>Treasury for two entities: payment scheduling, cash flow and bank reconciliations.</li>
+        <li>Annual budget and tracking of actual vs. plan.</li>
+        <li>Financial information for monthly closes and board meetings; donor reports.</li>
+        <li>Payroll with an outsourced firm and social security (IMSS); HR since 2024.</li>
+        <li>Nonprofit tax compliance with the SAT and coordination of the 2026 external audit.</li>
+        <li>Contracts, invoicing and onboarding of local and international vendors for 10+ projects.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3><span class="es">Contador independiente</span><span class="en">Independent accountant</span></h3>
+      <p class="w"><span class="es">Clientes PyME · Toluca · 2020 – actual</span><span class="en">SMB clients · Toluca · 2020 – present</span></p>
+      <ul class="es"><li>Contabilidad mensual, declaraciones provisionales y anuales, y facturación de varias empresas.</li><li>Revisión de estados de cuenta y CFDI; atención al Buzón Tributario del SAT.</li></ul>
+      <ul class="en"><li>Monthly bookkeeping, monthly and annual tax returns, and invoicing for several companies.</li><li>Review of bank statements and e-invoices; responses to tax authority notices.</li></ul>
+    </div>
+    <div class="job">
+      <h3><span class="es">Administrador</span><span class="en">Administrator</span> · SIPCI Autotransporte</h3>
+      <p class="w"><span class="es">Toluca, híbrido · mar 2022 – ene 2023</span><span class="en">Toluca, hybrid · Mar 2022 – Jan 2023</span></p>
+      <ul class="es"><li>Registro diario de operaciones, flujo de efectivo, conciliaciones y seguimiento de CxP y CxC.</li></ul>
+      <ul class="en"><li>Daily transaction records, cash flow, reconciliations and AP/AR follow-up.</li></ul>
+    </div>
+    <div class="job">
+      <h3><span class="es">Becario de Tesorería</span><span class="en">Treasury Intern</span> · Lesaffre México</h3>
+      <p class="w"><span class="es">ago 2021 – mar 2022</span><span class="en">Aug 2021 – Mar 2022</span></p>
+      <ul class="es"><li>Conciliaciones bancarias diarias y de tarjetas corporativas; reportes de tipo de cambio.</li><li>Apoyo en la migración de ERP de Macola a SAP: pruebas y seguimiento a la carga de datos.</li></ul>
+      <ul class="en"><li>Daily bank and corporate card reconciliations; FX reports.</li><li>Supported the ERP migration from Macola to SAP: testing and data load follow-up.</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="habilidades"><div class="wrap sec">
+  <div><h2><span class="es">Habilidades y educación</span><span class="en">Skills and education</span></h2></div>
+  <div>
+    <div class="skills">
+      <div><b><span class="es">Contabilidad y finanzas</span><span class="en">Accounting and finance</span></b><p><span class="es">Cierre mensual, conciliaciones, tesorería, presupuesto, CxP y CxC, control interno, auditoría.</span><span class="en">Month-end close, reconciliations, treasury, budgeting, AP/AR, internal control, audit.</span></p></div>
+      <div><b><span class="es">Fiscal y laboral (México)</span><span class="en">Tax and payroll (Mexico)</span></b><p><span class="es">Personas morales y físicas, donatarias autorizadas, nómina, IMSS (SUA).</span><span class="en">Corporate and individual taxpayers, tax-exempt nonprofits, payroll, social security.</span></p></div>
+      <div><b><span class="es">IA y automatización</span><span class="en">AI and automation</span></b><p><span class="es">Claude Code, flujos asistidos por LLM, prompt engineering, agentes con revisión.</span><span class="en">Claude Code, LLM-assisted workflows, prompt engineering, agents with review.</span></p></div>
+      <div><b><span class="es">Datos y herramientas</span><span class="en">Data and tools</span></b><p><span class="es">Excel y Google Sheets avanzado, SAP, SQL, Python, Power BI, Tableau, monday.com.</span><span class="en">Advanced Excel and Google Sheets, SAP, SQL, Python, Power BI, Tableau, monday.com.</span></p></div>
+    </div>
+    <p class="honest"><span class="es">ERP: trabajé con SAP y apoyé una migración de Macola a SAP. Aún no he usado NetSuite ni QuickBooks Online a fondo, y aprendo rápido un sistema nuevo.</span><span class="en">ERP: I have worked with SAP and supported a Macola-to-SAP migration. I haven't used NetSuite or QuickBooks Online in depth yet, and I learn new systems quickly.</span></p>
+    <ul class="plain" style="margin-top:20px">
+      <li><span class="es"><b>Licenciatura en Contaduría Pública y Finanzas</b>, Tecnológico de Monterrey, Campus Toluca · 2018 – 2022</span><span class="en"><b>B.A. in Public Accounting and Finance</b>, Tecnológico de Monterrey, Toluca · 2018 – 2022</span></li>
+      <li><span class="es"><b>Bootcamp de Análisis de Datos</b>, TripleTen · nov 2025 – may 2026 · Python, SQL, estadística y visualización</span><span class="en"><b>Data Analytics Bootcamp</b>, TripleTen · Nov 2025 – May 2026 · Python, SQL, statistics and visualization</span></li>
+      <li><span class="es">Ética y Buenas Prácticas en el Mercado de Valores, Bolsa Mexicana de Valores (2020) · SAP Student Recognition Award (2019)</span><span class="en">Ethics and Best Practices in the Securities Market, Mexican Stock Exchange (2020) · SAP Student Recognition Award (2019)</span></li>
+      <li><span class="es">Publicación: Comparación de métodos de valuación bancaria ante la crisis de Covid-19 en México, Revista Divulgación Económica (2021)</span><span class="en">Publication: Comparison of bank valuation methods during the Covid-19 crisis in Mexico, Revista Divulgación Económica (2021)</span></li>
+      <li><span class="es">Idiomas: español nativo · inglés B2 profesional · francés básico</span><span class="en">Languages: Spanish native · English B2 professional · French basic</span></li>
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<footer id="contacto"><div class="wrap bar">
+  <div><strong>Carlos Tapia López</strong><br><span class="es">Contador Público · Toluca y CDMX</span><span class="en">Public Accountant · Toluca and Mexico City</span></div>
+  <div>
+    <a href="https://www.linkedin.com/in/carlos-tapia-lopez-448862258" target="_blank" rel="noopener">linkedin.com/in/carlos-tapia-lopez-448862258</a><br>
+    <a href="https://github.com/carlostapia9711" target="_blank" rel="noopener">github.com/carlostapia9711</a><br>
+    carlos.tapia.97.11@gmail.com
+  </div>
+</div></footer>
+
+<script>
+{
+  const root=document.documentElement,bes=document.getElementById('b-es'),ben=document.getElementById('b-en');
+  const set=l=>{root.lang=l;bes.setAttribute('aria-pressed',l==='es');ben.setAttribute('aria-pressed',l==='en');document.title=l==='en'?'Carlos Tapia López · Accountant':'Carlos Tapia López · Contador'};
+  const pick=l=>{set(l);if(l==='en'){if(location.hash!=='#en')history.replaceState(null,'','#en')}else if(location.hash==='#en')history.replaceState(null,'',location.pathname+location.search);try{localStorage.setItem('lang',l)}catch(e){}};
+  bes.addEventListener('click',()=>pick('es'));ben.addEventListener('click',()=>pick('en'));
+  let start='es';if(location.hash==='#en')start='en';else{try{start=localStorage.getItem('lang')||'es'}catch(e){}}
+  set(start);
+  addEventListener('hashchange',()=>{if(location.hash==='#en')set('en')});
+}
+</script>
+</body>
+</html>
