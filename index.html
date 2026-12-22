@@ -91,6 +91,13 @@ h3{font-size:20px;line-height:1.25;margin:0 0 4px}
 .tl .tk i{position:absolute;top:0;bottom:0;background:var(--ink)}
 .tl .tk i.r{background:var(--red)}.tl .tk i.g{background:var(--grey)}
 @media(max-width:860px){.band .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.tl .yrs,.tl .row{grid-template-columns:minmax(0,1fr)}.tl .yrs div:first-child{display:none}}
+.pf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.pf article{border-top:1px solid var(--grey);padding:16px 0}
+.pf h3 a{text-decoration:none}.pf h3 a:hover{color:var(--red)}
+.pf p{margin:6px 0 0}
+.pf .k{font-size:14px;color:var(--red);font-weight:600}
+.pf .lk{font-size:15px}
+@media(max-width:860px){.pf{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:10px solid var(--line);padding:28px 0 40px;font-size:15px}
 footer .bar{align-items:flex-start}
 @media(max-width:860px){.hero,.sec{grid-template-columns:minmax(0,1fr);gap:24px}.hero{padding-top:32px}.facts,.fit,.skills{grid-template-columns:minmax(0,1fr)}.case dl{grid-template-columns:minmax(0,1fr)}.case dt{margin-top:6px}}
@@ -102,6 +109,7 @@ footer .bar{align-items:flex-start}
   <strong>Carlos Tapia López</strong>
   <nav>
     <a href="#casos"><span class="es">Casos con IA</span><span class="en">AI case studies</span></a>
+    <a href="#portafolio"><span class="es">Portafolio</span><span class="en">Portfolio</span></a>
     <a href="#experiencia"><span class="es">Experiencia</span><span class="en">Experience</span></a>
     <a href="#habilidades"><span class="es">Habilidades</span><span class="en">Skills</span></a>
     <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
@@ -149,17 +157,17 @@ footer .bar{align-items:flex-start}
       <text class="t audt" x="457" y="156" text-anchor="middle"><tspan class="es">revisa lógica</tspan><tspan class="en">checks logic</tspan></text>
       <path d="M457 176 L457 250" marker-end="url(#ar)"/>
       <path d="M402 150 C 380 210, 320 210, 300 190" marker-end="url(#ar)"/>
-      <text class="t" x="330" y="224" text-anchor="middle"><tspan class="es">regresa lo que no cuadra</tspan><tspan class="en">sends back what fails</tspan></text>
+      <text class="t" x="330" y="224" text-anchor="middle"><tspan class="es">devuelve las diferencias</tspan><tspan class="en">returns discrepancies</tspan></text>
       <rect class="me" x="330" y="254" width="182" height="62"/>
-      <text class="h met" x="421" y="280" text-anchor="middle"><tspan class="es">Yo valido excepciones</tspan><tspan class="en">I validate exceptions</tspan></text>
-      <text class="t met" x="421" y="300" text-anchor="middle"><tspan class="es">la firma es mía</tspan><tspan class="en">I sign off</tspan></text>
+      <text class="h met" x="421" y="280" text-anchor="middle"><tspan class="es">Validación humana</tspan><tspan class="en">Human validation</tspan></text>
+      <text class="t met" x="421" y="300" text-anchor="middle"><tspan class="es">aprobación final</tspan><tspan class="en">final sign-off</tspan></text>
       <path d="M330 285 L250 285 L250 330" marker-end="url(#ar)"/>
       <rect class="box" x="150" y="334" width="200" height="56"/>
       <text class="h" x="250" y="358" text-anchor="middle"><tspan class="es">Cierre listo para auditoría</tspan><tspan class="en">Audit-ready close</tspan></text>
       <text class="t" x="250" y="376" text-anchor="middle"><tspan class="es">estados financieros · reportes</tspan><tspan class="en">financial statements · reports</tspan></text>
       </g>
     </svg>
-    <figcaption class="cap"><span class="es">Cómo trabajo: la IA propone, un agente auditor revisa y yo apruebo.</span><span class="en">How I work: AI proposes, an auditor agent reviews, I approve.</span></figcaption>
+    <figcaption class="cap"><span class="es">Flujo de trabajo: la IA propone, un agente auditor revisa y la aprobación final es humana.</span><span class="en">Workflow: AI proposes, an auditor agent reviews, and a person gives final approval.</span></figcaption>
   </figure>
 </div>
 
@@ -212,7 +220,7 @@ footer .bar{align-items:flex-start}
       <h3><span class="es">Red de agentes para el cierre mensual de mis clientes</span><span class="en">Agent network for my clients' month-end close</span></h3>
       <dl>
         <dt><span class="es">Problema</span><span class="en">Problem</span></dt>
-        <dd><span class="es">Como contador independiente, el cierre de varias empresas se repite cada mes: conciliar, preparar información y escribirle a cada cliente.</span><span class="en">As an independent accountant, closing several companies repeats every month: reconcile, prepare information and write to each client.</span></dd>
+        <dd><span class="es">Como contador independiente, el cierre de varias empresas implica cada mes las mismas tareas: conciliar, preparar la información y comunicarse con cada cliente.</span><span class="en">As an independent accountant, closing several companies involves the same tasks every month: reconciling, preparing information and communicating with each client.</span></dd>
         <dt><span class="es">Qué construí</span><span class="en">What I built</span></dt>
         <dd><span class="es">Una red de agentes con Claude Code, coordinada desde Obsidian, que concilia estados de cuenta contra facturas emitidas y recibidas, prepara la información del cierre y redacta los correos a cada cliente. Cada agente tiene su propio prompt con reglas y límites.</span><span class="en">A network of Claude Code agents, coordinated from Obsidian, that reconciles bank statements against issued and received invoices, prepares the close and drafts each client email. Every agent has its own prompt with rules and limits.</span></dd>
         <dt><span class="es">Control</span><span class="en">Control</span></dt>
@@ -232,9 +240,9 @@ footer .bar{align-items:flex-start}
         <dt><span class="es">Problema</span><span class="en">Problem</span></dt>
         <dd><span class="es">Los viáticos y gastos del equipo se pagaban con tarjetas corporativas y cada movimiento necesitaba su comprobante antes de cerrar.</span><span class="en">Team travel and expenses were paid with corporate cards, and every transaction needed its receipt before closing.</span></dd>
         <dt><span class="es">Qué hice</span><span class="en">What I did</span></dt>
-        <dd><span class="es">Usamos Clara como caja chica. En cada cierre cruzaba cada movimiento contra su comprobante y daba seguimiento a los que faltaban.</span><span class="en">We used Clara as petty cash. At every close I matched each transaction to its receipt and followed up on the missing ones.</span></dd>
+        <dd><span class="es">La organización utilizaba Clara como caja chica. En cada cierre concilié cada movimiento contra su comprobante y di seguimiento a los faltantes.</span><span class="en">The organization used Clara as petty cash. At every close I reconciled each transaction against its receipt and followed up on missing ones.</span></dd>
         <dt><span class="es">Resultado</span><span class="en">Result</span></dt>
-        <dd><span class="es">Conozco el producto desde el lado del contador que lo concilia, que es justo el usuario para el que se construye.</span><span class="en">I know the product from the side of the accountant who reconciles it, which is exactly the user it is built for.</span></dd>
+        <dd><span class="es">Conocimiento del producto desde la perspectiva del contador que lo concilia, que es el usuario al que está dirigido.</span><span class="en">Knowledge of the product from the perspective of the accountant who reconciles it, which is the user it is designed for.</span></dd>
       </dl>
       <div class="viz">
         <svg class="mini" viewBox="0 0 560 120" role="img" aria-label="Cada movimiento de tarjeta se cruza contra su comprobante">
@@ -249,15 +257,22 @@ footer .bar{align-items:flex-start}
         </svg>
       </div>
     </div></article>
-    <article class="case"><div class="n">+</div><div>
-      <h3><span class="es">Proyecto de datos: dashboard de anuncios de autos</span><span class="en">Data project: car listings dashboard</span></h3>
-      <p style="margin:6px 0 0"><span class="es">Análisis exploratorio en Python y una app en Streamlit con Plotly, del bootcamp de análisis de datos de TripleTen.</span><span class="en">Exploratory analysis in Python and a Streamlit app with Plotly, from the TripleTen data analytics bootcamp.</span> <a href="https://github.com/carlostapia9711/Proyecto-sprint-7" target="_blank" rel="noopener"><span class="es">Ver en GitHub</span><span class="en">View on GitHub</span></a></p>
-    </div></article>
+  </div>
+</div></section>
+
+<section id="portafolio"><div class="wrap sec">
+  <div><h2><span class="es">Portafolio de datos</span><span class="en">Data portfolio</span></h2>
+  <p class="cap"><span class="es">Proyectos del bootcamp de análisis de datos de TripleTen, con código y datos en GitHub.</span><span class="en">Projects from the TripleTen data analytics bootcamp, with code and data on GitHub.</span></p></div>
+  <div class="pf">
+    <article><h3><a href="https://github.com/carlostapia9711/proyecto-final-analisis-datos" target="_blank" rel="noopener"><span class="es">Proyecto final de análisis de datos</span><span class="en">Final data analytics project</span></a></h3><p><span class="es">Prueba A/B de un sistema de recomendaciones, consultas SQL sobre un servicio de lectura y detección de operadores ineficaces en telecomunicaciones.</span><span class="en">A/B test of a recommendation system, SQL queries on a book service database and detection of underperforming telecom operators.</span></p><p class="k"><span class="es">Pruebas z · SQL · Mann-Whitney · pandas</span><span class="en">z-tests · SQL · Mann-Whitney · pandas</span></p><p class="lk"><a href="https://github.com/carlostapia9711/proyecto-final-analisis-datos" target="_blank" rel="noopener"><span class="es">Ver en GitHub</span><span class="en">View on GitHub</span></a></p></article>
+    <article><h3><a href="https://github.com/carlostapia9711/embudo-experimento-aab" target="_blank" rel="noopener"><span class="es">Embudo de eventos y experimento A/A/B</span><span class="en">Event funnel and A/A/B experiment</span></a></h3><p><span class="es">Embudo de conversión de una aplicación y evaluación estadística de un cambio de diseño entre grupos de control y prueba.</span><span class="en">Conversion funnel of an app and statistical evaluation of a design change across control and test groups.</span></p><p class="k"><span class="es">Embudos · pruebas de proporciones · Python</span><span class="en">Funnels · proportion tests · Python</span></p><p class="lk"><a href="https://github.com/carlostapia9711/embudo-experimento-aab" target="_blank" rel="noopener"><span class="es">Ver en GitHub</span><span class="en">View on GitHub</span></a></p></article>
+    <article><h3><a href="https://github.com/carlostapia9711/analisis-ventas-videojuegos" target="_blank" rel="noopener"><span class="es">Análisis de ventas de videojuegos</span><span class="en">Video game sales analysis</span></a></h3><p><span class="es">Tendencias por plataforma y región, ciclo de vida de consolas y pruebas de hipótesis para planear campañas.</span><span class="en">Trends by platform and region, console life cycles and hypothesis tests to plan campaigns.</span></p><p class="k"><span class="es">EDA · pruebas t · matplotlib</span><span class="en">EDA · t-tests · matplotlib</span></p><p class="lk"><a href="https://github.com/carlostapia9711/analisis-ventas-videojuegos" target="_blank" rel="noopener"><span class="es">Ver en GitHub</span><span class="en">View on GitHub</span></a></p></article>
+    <article><h3><a href="https://github.com/carlostapia9711/Proyecto-sprint-7" target="_blank" rel="noopener"><span class="es">Dashboard de anuncios de autos</span><span class="en">Car listings dashboard</span></a></h3><p><span class="es">Aplicación web en Streamlit con gráficas interactivas de Plotly sobre un dataset de anuncios de autos usados.</span><span class="en">Streamlit web app with interactive Plotly charts on a used car listings dataset.</span></p><p class="k"><span class="es">Streamlit · Plotly · despliegue en Render</span><span class="en">Streamlit · Plotly · deployed on Render</span></p><p class="lk"><a href="https://github.com/carlostapia9711/Proyecto-sprint-7" target="_blank" rel="noopener"><span class="es">Ver en GitHub</span><span class="en">View on GitHub</span></a> · <a href="https://proyecto-sprint-7-l9mk.onrender.com" target="_blank" rel="noopener"><span class="es">Ver aplicación</span><span class="en">Open app</span></a></p></article>
   </div>
 </div></section>
 
 <section><div class="wrap sec">
-  <div><h2><span class="es">Lo que traigo al puesto</span><span class="en">What I bring</span></h2></div>
+  <div><h2><span class="es">Competencias para el puesto</span><span class="en">Core competencies</span></h2></div>
   <div class="fit">
     <div><b><span class="es">Cierre mensual y pólizas</span><span class="en">Month-end close and journal entries</span></b><span class="s"><span class="es">Casi 4 años, dos entidades, información lista para pólizas y consejo.</span><span class="en">Almost 4 years, two entities, data ready for journal entries and the board.</span></span></div>
     <div><b><span class="es">Conciliaciones</span><span class="en">Reconciliations</span></b><span class="s"><span class="es">Bancarias, tarjetas corporativas, CxP y CxC contra facturas.</span><span class="en">Bank, corporate cards, AP and AR against invoices.</span></span></div>
@@ -329,9 +344,9 @@ footer .bar{align-items:flex-start}
       <div><b><span class="es">Contabilidad y finanzas</span><span class="en">Accounting and finance</span></b><p><span class="es">Cierre mensual, conciliaciones, tesorería, presupuesto, CxP y CxC, control interno, auditoría.</span><span class="en">Month-end close, reconciliations, treasury, budgeting, AP/AR, internal control, audit.</span></p></div>
       <div><b><span class="es">Fiscal y laboral (México)</span><span class="en">Tax and payroll (Mexico)</span></b><p><span class="es">Personas morales y físicas, donatarias autorizadas, nómina, IMSS (SUA).</span><span class="en">Corporate and individual taxpayers, tax-exempt nonprofits, payroll, social security.</span></p></div>
       <div><b><span class="es">IA y automatización</span><span class="en">AI and automation</span></b><p><span class="es">Claude Code, flujos asistidos por LLM, prompt engineering, agentes con revisión.</span><span class="en">Claude Code, LLM-assisted workflows, prompt engineering, agents with review.</span></p></div>
-      <div><b><span class="es">Datos y herramientas</span><span class="en">Data and tools</span></b><p><span class="es">Excel y Google Sheets avanzado, SAP, SQL, Python, Power BI, Tableau, monday.com.</span><span class="en">Advanced Excel and Google Sheets, SAP, SQL, Python, Power BI, Tableau, monday.com.</span></p></div>
+      <div><b><span class="es">Datos y herramientas</span><span class="en">Data and tools</span></b><p><span class="es">Excel y Google Sheets avanzado, SAP, NetSuite, QuickBooks Online, SQL, Python, Power BI, Tableau, monday.com.</span><span class="en">Advanced Excel and Google Sheets, SAP, NetSuite, QuickBooks Online, SQL, Python, Power BI, Tableau, monday.com.</span></p></div>
     </div>
-    <p class="honest"><span class="es">ERP: trabajé con SAP y apoyé una migración de Macola a SAP. Aún no he usado NetSuite ni QuickBooks Online a fondo, y aprendo rápido un sistema nuevo.</span><span class="en">ERP: I have worked with SAP and supported a Macola-to-SAP migration. I haven't used NetSuite or QuickBooks Online in depth yet, and I learn new systems quickly.</span></p>
+    <p class="honest"><span class="es">ERP: experiencia en SAP, incluido el apoyo en la migración de Macola a SAP, y familiaridad con NetSuite y QuickBooks Online.</span><span class="en">ERP: experience with SAP, including support for the Macola-to-SAP migration, and familiarity with NetSuite and QuickBooks Online.</span></p>
     <ul class="plain" style="margin-top:20px">
       <li><span class="es"><b>Licenciatura en Contaduría Pública y Finanzas</b>, Tecnológico de Monterrey, Campus Toluca · 2018 – 2022</span><span class="en"><b>B.A. in Public Accounting and Finance</b>, Tecnológico de Monterrey, Toluca · 2018 – 2022</span></li>
       <li><span class="es"><b>Bootcamp de Análisis de Datos</b>, TripleTen · nov 2025 – may 2026 · Python, SQL, estadística y visualización</span><span class="en"><b>Data Analytics Bootcamp</b>, TripleTen · Nov 2025 – May 2026 · Python, SQL, statistics and visualization</span></li>
